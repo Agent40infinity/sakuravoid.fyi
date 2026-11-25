@@ -307,7 +307,7 @@
                 return;
             }
 
-            verifiedName = result.Data.Player.Username;
+            verifiedName = result.Data.Player.Username != cleanUsername ? cleanUsername : result.Data.Player.Username;
 
             await js.InvokeVoidAsync("localStorage.setItem", "sakuravoid_username", verifiedName);
             Username = verifiedName;
